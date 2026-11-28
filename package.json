@@ -3,7 +3,7 @@
   "displayName": "Sky Window",
   "description": "The sky outside, live in VS Code: the sun, moon, clouds, rain and snow where you are, with a 12-hour forecast in the side bar and the weather in the status bar.",
   "version": "1.0.0",
-  "publisher": "kasuken",
+  "publisher": "emanuelebartolesi",
   "license": "MIT",
   "icon": "images/icon.png",
   "galleryBanner": {

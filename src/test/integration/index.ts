@@ -6,7 +6,7 @@ import type { SkyWindowApi } from "../../extension";
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function run(): Promise<void> {
-  const extension = vscode.extensions.getExtension<SkyWindowApi>("kasuken.vscode-skywindow");
+  const extension = vscode.extensions.getExtension<SkyWindowApi>("emanuelebartolesi.vscode-skywindow");
   if (!extension) {
     throw new Error("Sky Window is not installed in the test instance");
   }

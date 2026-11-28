@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=emanuelebartolesi.vscode-skywindow"><img alt="Visual Studio Marketplace" src="https://img.shields.io/visual-studio-marketplace/v/emanuelebartolesi.vscode-skywindow?label=Marketplace&logo=visualstudiocode&logoColor=white&color=007ACC"></a>
   <img alt="VS Code 1.85+" src="https://img.shields.io/badge/VS%20Code-1.85%2B-007ACC?logo=visualstudiocode&logoColor=white">
   <img alt="No API keys" src="https://img.shields.io/badge/API%20keys-none-79C8FF">
   <img alt="No runtime dependencies" src="https://img.shields.io/badge/runtime%20dependencies-none-5FEDAB">
@@ -82,6 +83,12 @@ These are frames from the extension's renderer (`media/skywindow.js`) with demo 
 </table>
 
 ## 🚀 Install
+
+**From the Marketplace:** search for **Sky Window** in the Extensions view, install it from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=emanuelebartolesi.vscode-skywindow), or run
+
+```bash
+code --install-extension emanuelebartolesi.vscode-skywindow
+```
 
 **From a release:** download `vscode-skywindow-1.0.0.vsix` from the [latest release](https://github.com/kasuken/vscode-skywindow/releases/latest), then either run
 
