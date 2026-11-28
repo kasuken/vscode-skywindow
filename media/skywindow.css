@@ -1,0 +1,65 @@
+@font-face {
+  font-family: "Mona Sans";
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/mona-sans-latin-500-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DynaPuff";
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/dynapuff-latin-500-normal.woff2") format("woff2");
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* a section of the Explorer, like VS Code Pets: the scene runs edge to edge */
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--vscode-descriptionForeground, #9aa4b2);
+  font-family: var(--vscode-font-family, system-ui, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+}
+
+/* the badge's 4:3 screen, as big as the section allows; skywindow.js sizes it */
+.window {
+  position: relative;
+  width: 100%;
+  flex: none;
+  background: #05081a;
+  cursor: pointer;
+  transition: box-shadow 120ms linear;
+}
+
+.window canvas {
+  display: block;
+  width: 100%;
+}
+
+.footer {
+  flex: none;
+  margin: 4px 8px 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 16px;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 16px);
+}
+
+.footer.hidden {
+  display: none;
+}

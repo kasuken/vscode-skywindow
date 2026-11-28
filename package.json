@@ -1,0 +1,176 @@
+{
+  "name": "vscode-skywindow",
+  "displayName": "Sky Window",
+  "description": "The sky outside, live in VS Code: the sun, moon, clouds, rain and snow where you are, with a 12-hour forecast in the side bar and the weather in the status bar.",
+  "version": "1.0.0",
+  "publisher": "kasuken",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0B1030",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kasuken/vscode-skywindow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kasuken/vscode-skywindow/issues"
+  },
+  "homepage": "https://github.com/kasuken/vscode-skywindow#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "weather",
+    "forecast",
+    "sky",
+    "status bar",
+    "ambient",
+    "open-meteo"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+
+        {
+          "type": "webview",
+          "id": "skyWindow.view",
+          "name": "Sky Window",
+          "icon": "media/activitybar.svg",
+          "contextualTitle": "Sky Window"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "skyWindow.open",
+        "title": "Open",
+        "category": "Sky Window",
+        "icon": "$(window)"
+      },
+      {
+        "command": "skyWindow.refresh",
+        "title": "Refresh Weather",
+        "category": "Sky Window",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "skyWindow.setCity",
+        "title": "Set City...",
+        "category": "Sky Window",
+        "icon": "$(location)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "skyWindow.setCity",
+          "when": "view == skyWindow.view",
+          "group": "navigation@1"
+        },
+        {
+          "command": "skyWindow.refresh",
+          "when": "view == skyWindow.view",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Sky Window",
+      "properties": {
+        "skyWindow.location.city": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The city to show the sky for, e.g. `Amsterdam`. Leave empty to find the location from your public IP address. With `#skyWindow.location.latitude#` and `#skyWindow.location.longitude#` set, this is only the label.",
+          "order": 0
+        },
+        "skyWindow.location.latitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null,
+          "minimum": -90,
+          "maximum": 90,
+          "markdownDescription": "Exact latitude. Together with `#skyWindow.location.longitude#` it skips every location lookup.",
+          "order": 1
+        },
+        "skyWindow.location.longitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null,
+          "minimum": -180,
+          "maximum": 180,
+          "markdownDescription": "Exact longitude. Together with `#skyWindow.location.latitude#` it skips every location lookup.",
+          "order": 2
+        },
+        "skyWindow.units": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "metric",
+            "imperial"
+          ],
+          "enumDescriptions": [
+            "Fahrenheit and mph in the United States, Liberia and Myanmar; Celsius and km/h everywhere else",
+            "Celsius and km/h",
+            "Fahrenheit and mph"
+          ],
+          "default": "auto",
+          "description": "Units for temperature and wind speed.",
+          "order": 3
+        },
+        "skyWindow.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the current weather in the status bar.",
+          "order": 4
+        },
+        "skyWindow.statusBar.showCondition": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the condition (\"Mostly clear\") next to the temperature in the status bar.",
+          "order": 5
+        },
+        "skyWindow.caseLights": {
+          "type": "boolean",
+          "default": true,
+          "description": "Like the badge's case lights: the window glows with each lightning strike and breathes when rain is likely within two hours.",
+          "order": 6
+        },
+        "skyWindow.animation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Animate the sky. Turn off to redraw once a second, which uses less power. The operating system's reduce-motion setting also turns it off.",
+          "order": 7
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test \"out/test/**/*.test.js\"",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@fontsource/dynapuff": "^5.3.0",
+    "@fontsource/mona-sans": "^5.3.0",
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^4.1.1",
+    "typescript": "^5.9.3"
+  }
+}
